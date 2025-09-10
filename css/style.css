@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-transition: 0.3s;
+  --main-color: #3b5d50;
+  --yellow-color: #f9bf29;
+  --black-color: #2f2f2f;
+  --bg-green: #dce5e4;
+}
+
+*::selection {
+  background-color: var(--yellow-color);
+  color: black;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style: none;
+  padding: 0;
+}
+
+*:focus {
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.slider-container {
+  margin: 10px auto;
+  width: 800px;
+  height: 300px;
+  position: relative;
+
+  img {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s;
+    z-index: 1;
+    width: 500px;
+    height: 300px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 4px;
+
+    &.active {
+      opacity: 1;
+    }
+  }
+
+  .slider-number { 
+    position: absolute;
+    left: 165px;
+    top: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+    font-size: 18px;
+    border-radius: 6px;
+    z-index: 2;
+  }
+}
+
+.slider-controls {
+width: 500px;
+margin: auto;
+overflow: hidden;
+
+.prev, 
+.next { 
+background-color: #009688;
+color: #FFF;
+font-size: 16px;
+text-align: center;
+cursor: pointer;
+border-radius: 4px;
+padding: 5px;
+user-select: none;
+width: 20%;
+transition: var(--main-transition);
+
+&:hover { 
+  background-color: #19a092;
+}
+
+
+&.disabled { 
+  background-color: #009485a4;
+  cursor: no-drop;
+}
+
+}
+
+.prev { 
+  float: left;
+}
+
+.next { 
+  float: right;
+}
+
+
+
+.indicators { 
+  width: 60%;
+  float: left;
+
+  ul { 
+    margin: auto;
+    text-align: center;
+
+    li { 
+      display: inline-block;
+      background-color: #f6f6f6;
+      color: #333;
+      font-weight: bold;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      margin-inline: 2px;
+      line-height: 28px;
+      cursor: pointer;
+      transition: var(--main-transition);
+
+      &:hover { 
+        background-color: #e0dddd;
+      }
+
+      &.active { 
+        background-color: #009688;
+        color: white;
+      }
+
+    }
+  }
+}
+}
+
